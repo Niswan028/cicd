@@ -1,0 +1,2 @@
+Bank Name,Account Number,Account Holder,Txn DateTime,Timestamp Type,Narration,Debit,Credit,Balance,Mode,Counterparty,UPI Reference
+ICICI Bank (Settlement Mirror),50100456789012,Arun Kumar (Synthetic),2026-12-10 10:01:00,TRANSACTION_TIME,UPI SETTLEMENT MIRROR REF UPI987654321001,48000.00,0.00,7000.00,UPI,KarthikTrading9988,UPI987654321001

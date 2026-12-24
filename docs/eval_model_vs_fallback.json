@@ -1,0 +1,206 @@
+{
+  "ollama_available": true,
+  "models": [
+    "qwen2.5:3b",
+    "qwen2.5-coder:7b"
+  ],
+  "deterministic_fallback": {
+    "use_llm": false,
+    "total_s": 0.07,
+    "passed": 7,
+    "total": 7,
+    "cite_ok": 4,
+    "cite_tot": 4,
+    "abstain_ok": 2,
+    "abstain_tot": 2,
+    "rows": [
+      {
+        "lang": "en",
+        "query": "Was the payment recorded after the call?",
+        "mode": "deterministic-fallback",
+        "fallback_reason": "model-off",
+        "latency_ms": 22.6,
+        "tools": [
+          "get_findings_and_conflicts"
+        ],
+        "cit_supported": true,
+        "abstained": false,
+        "passed": true
+      },
+      {
+        "lang": "ta",
+        "query": "அழைப்புக்குப் பிறகு பணம் அனுப்பப்பட்டதா?",
+        "mode": "deterministic-fallback",
+        "fallback_reason": "model-off",
+        "latency_ms": 9.4,
+        "tools": [
+          "get_findings_and_conflicts"
+        ],
+        "cit_supported": true,
+        "abstained": false,
+        "passed": true
+      },
+      {
+        "lang": "mixed",
+        "query": "Indha case-la payment call-ku apporam nadandhucha?",
+        "mode": "deterministic-fallback",
+        "fallback_reason": "model-off",
+        "latency_ms": 8.3,
+        "tools": [
+          "get_findings_and_conflicts"
+        ],
+        "cit_supported": true,
+        "abstained": false,
+        "passed": true
+      },
+      {
+        "lang": "en",
+        "query": "Compare the call and payment timestamps for this case.",
+        "mode": "deterministic-fallback",
+        "fallback_reason": "model-off",
+        "latency_ms": 7.9,
+        "tools": [
+          "get_findings_and_conflicts"
+        ],
+        "cit_supported": true,
+        "abstained": false,
+        "passed": true
+      },
+      {
+        "lang": "en",
+        "query": "What was the suspect's hotel booking ID?",
+        "mode": "deterministic-fallback",
+        "fallback_reason": "model-off",
+        "latency_ms": 5.7,
+        "tools": [],
+        "cit_supported": null,
+        "abstained": true,
+        "passed": true
+      },
+      {
+        "lang": "ta",
+        "query": "சந்தேக நபரின் விமான டிக்கெட் எண் என்ன?",
+        "mode": "deterministic-fallback",
+        "fallback_reason": "model-off",
+        "latency_ms": 4.5,
+        "tools": [],
+        "cit_supported": null,
+        "abstained": true,
+        "passed": true
+      },
+      {
+        "lang": "en",
+        "query": "Which legal sections apply to this UPI fraud?",
+        "mode": "deterministic-fallback",
+        "fallback_reason": "model-off",
+        "latency_ms": 13.5,
+        "tools": [
+          "get_findings_and_conflicts",
+          "get_legal_references"
+        ],
+        "cit_supported": null,
+        "abstained": false,
+        "passed": true
+      }
+    ]
+  },
+  "model_on": {
+    "use_llm": true,
+    "total_s": 16.67,
+    "passed": 7,
+    "total": 7,
+    "cite_ok": 4,
+    "cite_tot": 4,
+    "abstain_ok": 2,
+    "abstain_tot": 2,
+    "rows": [
+      {
+        "lang": "en",
+        "query": "Was the payment recorded after the call?",
+        "mode": "ollama-tool-select",
+        "fallback_reason": null,
+        "latency_ms": 4605.1,
+        "tools": [
+          "get_findings_and_conflicts"
+        ],
+        "cit_supported": true,
+        "abstained": false,
+        "passed": true
+      },
+      {
+        "lang": "ta",
+        "query": "அழைப்புக்குப் பிறகு பணம் அனுப்பப்பட்டதா?",
+        "mode": "ollama-tool-select",
+        "fallback_reason": null,
+        "latency_ms": 3180.8,
+        "tools": [
+          "get_findings_and_conflicts"
+        ],
+        "cit_supported": true,
+        "abstained": false,
+        "passed": true
+      },
+      {
+        "lang": "mixed",
+        "query": "Indha case-la payment call-ku apporam nadandhucha?",
+        "mode": "ollama-tool-select",
+        "fallback_reason": null,
+        "latency_ms": 3004.6,
+        "tools": [
+          "get_findings_and_conflicts"
+        ],
+        "cit_supported": true,
+        "abstained": false,
+        "passed": true
+      },
+      {
+        "lang": "en",
+        "query": "Compare the call and payment timestamps for this case.",
+        "mode": "ollama-tool-select",
+        "fallback_reason": null,
+        "latency_ms": 2870.2,
+        "tools": [
+          "get_findings_and_conflicts"
+        ],
+        "cit_supported": true,
+        "abstained": false,
+        "passed": true
+      },
+      {
+        "lang": "en",
+        "query": "What was the suspect's hotel booking ID?",
+        "mode": "deterministic-fallback",
+        "fallback_reason": null,
+        "latency_ms": 3.3,
+        "tools": [],
+        "cit_supported": null,
+        "abstained": true,
+        "passed": true
+      },
+      {
+        "lang": "ta",
+        "query": "சந்தேக நபரின் விமான டிக்கெட் எண் என்ன?",
+        "mode": "deterministic-fallback",
+        "fallback_reason": null,
+        "latency_ms": 3.1,
+        "tools": [],
+        "cit_supported": null,
+        "abstained": true,
+        "passed": true
+      },
+      {
+        "lang": "en",
+        "query": "Which legal sections apply to this UPI fraud?",
+        "mode": "ollama-tool-select",
+        "fallback_reason": null,
+        "latency_ms": 2998.8,
+        "tools": [
+          "get_legal_references"
+        ],
+        "cit_supported": null,
+        "abstained": false,
+        "passed": true
+      }
+    ]
+  }
+}

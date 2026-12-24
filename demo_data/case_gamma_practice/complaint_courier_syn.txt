@@ -1,0 +1,10 @@
+COMPLAINT REFERENCE: COMP-TN-SYN-2026-0719 (FICTIONAL PRACTICE CASE)
+LABEL: Complainant's account
+DATE: 2026-12-14
+REPORTED AMOUNT: INR 18,750.00
+
+TAMIL:
+கூரியர் ஆதரவு பிரிவிலிருந்து பேசுவதாக ஒருவர் அழைத்தார். அந்த அழைப்பிற்குப் பிறகு நான் ₹18,750 பணப்பரிவர்த்தனைக்கு ஒப்புதல் அளித்ததாக நினைவுகூர்கிறேன்.
+
+ENGLISH:
+Someone called claiming to be from courier support. I recall approving the ₹18,750 payment after the call.

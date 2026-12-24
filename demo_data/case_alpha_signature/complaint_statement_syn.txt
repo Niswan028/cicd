@@ -1,0 +1,10 @@
+COMPLAINT REFERENCE: COMP-TN-SYN-2026-0418 (FICTIONAL SYNTHETIC DEMO)
+LABEL: Complainant's account
+DATE: 2026-12-10
+REPORTED AMOUNT: INR 48,000.00
+
+ENGLISH:
+I received a call from someone claiming to be from my bank. I transferred ₹48,000 after the call.
+
+TAMIL:
+என் வங்கியில் இருந்து பேசுவதாகச் சொல்லி ஒருவர் அழைத்தார். அந்த அழைப்பிற்குப் பிறகு நான் ₹48,000 அனுப்பினேன்.

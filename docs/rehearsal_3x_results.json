@@ -1,0 +1,86 @@
+{
+  "judge_facing_cases": [
+    "SYN-2026-001",
+    "SYN-2026-002"
+  ],
+  "trials": [
+    {
+      "trial": 1,
+      "lang": "ta",
+      "followup_query": "இரண்டு வங்கி ஏற்றுமதிகளிலும் நேரம் ஏன் வேறுபடுகிறது?",
+      "all_pass": true,
+      "within_90s": true,
+      "total_s": 9.92,
+      "chat_latency_ms": 5600.5,
+      "selection_mode": "ollama-tool-select",
+      "fallback_reason": null,
+      "new_source_ref_label": "bank_export_2_icici.csv v1 · Row 2",
+      "repeat_import_note": "No change to the finding — import recorded separately (bank_export_2_icici.csv v2).",
+      "saved_report_version": 10,
+      "checks": {
+        "baseline_is_indicator": true,
+        "baseline_citations_open": true,
+        "flipped_to_disputed": true,
+        "new_source_label_exact": true,
+        "finding_changed_true": true,
+        "two_sequences_present": true,
+        "old_and_new_archived_rows_ok": true,
+        "repeat_import_no_change": true,
+        "followup_answered_with_cits": true,
+        "report_saved": true
+      }
+    },
+    {
+      "trial": 2,
+      "lang": "mixed",
+      "followup_query": "Indha dispute-a solve panna entha bank record venum?",
+      "all_pass": true,
+      "within_90s": true,
+      "total_s": 8.31,
+      "chat_latency_ms": 4423.1,
+      "selection_mode": "ollama-tool-select",
+      "fallback_reason": null,
+      "new_source_ref_label": "bank_export_2_icici.csv v1 · Row 2",
+      "repeat_import_note": "No change to the finding — import recorded separately (bank_export_2_icici.csv v2).",
+      "saved_report_version": 11,
+      "checks": {
+        "baseline_is_indicator": true,
+        "baseline_citations_open": true,
+        "flipped_to_disputed": true,
+        "new_source_label_exact": true,
+        "finding_changed_true": true,
+        "two_sequences_present": true,
+        "old_and_new_archived_rows_ok": true,
+        "repeat_import_no_change": true,
+        "followup_answered_with_cits": true,
+        "report_saved": true
+      }
+    },
+    {
+      "trial": 3,
+      "lang": "ta",
+      "followup_query": "அழைப்பு 10:02க்கு நடந்ததா அல்லது பணம் 10:01க்கு அனுப்பப்பட்டதா?",
+      "all_pass": true,
+      "within_90s": true,
+      "total_s": 8.87,
+      "chat_latency_ms": 4933.7,
+      "selection_mode": "ollama-tool-select",
+      "fallback_reason": null,
+      "new_source_ref_label": "bank_export_2_icici.csv v1 · Row 2",
+      "repeat_import_note": "No change to the finding — import recorded separately (bank_export_2_icici.csv v2).",
+      "saved_report_version": 12,
+      "checks": {
+        "baseline_is_indicator": true,
+        "baseline_citations_open": true,
+        "flipped_to_disputed": true,
+        "new_source_label_exact": true,
+        "finding_changed_true": true,
+        "two_sequences_present": true,
+        "old_and_new_archived_rows_ok": true,
+        "repeat_import_no_change": true,
+        "followup_answered_with_cits": true,
+        "report_saved": true
+      }
+    }
+  ]
+}

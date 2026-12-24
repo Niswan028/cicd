@@ -1,0 +1,3 @@
+# Preserve evidence fixture bytes across platforms.
+demo_data/** -text
+*.pdf binary

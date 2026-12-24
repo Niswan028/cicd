@@ -1,0 +1,2 @@
+Subscriber Number,Source IP,Source Port,Destination IP,Destination Port,Session Start,Session End,Data Volume Bytes,Public IP,NAT Port,Protocol
+9840123456,10.14.99.2,52010,142.250.183.46,443,2026-12-12 11:22:00,2026-12-12 11:30:00,980000,103.21.125.44,44500,TCP

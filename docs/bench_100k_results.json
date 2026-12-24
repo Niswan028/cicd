@@ -1,0 +1,119 @@
+{
+  "dataset_size": 100000,
+  "concurrency": 4,
+  "samples_per_operation": 100,
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "AMD Ryzen 5 5600H with Radeon Graphics",
+    "cores_logical": 12,
+    "ram_gb": 15.3
+  },
+  "timings_ms": {
+    "first_page_load": {
+      "samples": 100,
+      "concurrency": 4,
+      "p50_ms": 0.46,
+      "p95_ms": 1.04,
+      "max_ms": 21.2,
+      "mean_ms": 1.02,
+      "under_1s_target": true
+    },
+    "exact_ref_lookup": {
+      "samples": 100,
+      "concurrency": 4,
+      "p50_ms": 0.24,
+      "p95_ms": 0.59,
+      "max_ms": 10.09,
+      "mean_ms": 0.68,
+      "under_1s_target": true
+    },
+    "prefix_ack_lookup": {
+      "samples": 100,
+      "concurrency": 4,
+      "p50_ms": 0.65,
+      "p95_ms": 0.99,
+      "max_ms": 12.75,
+      "mean_ms": 1.11,
+      "under_1s_target": true
+    },
+    "filtered_cursor_page": {
+      "samples": 100,
+      "concurrency": 4,
+      "p50_ms": 0.67,
+      "p95_ms": 1.12,
+      "max_ms": 14.26,
+      "mean_ms": 1.2,
+      "under_1s_target": true
+    },
+    "open_single_case": {
+      "samples": 100,
+      "concurrency": 4,
+      "p50_ms": 0.22,
+      "p95_ms": 0.67,
+      "max_ms": 11.75,
+      "mean_ms": 0.71,
+      "under_1s_target": true
+    }
+  },
+  "explain_plans": {
+    "first_page_load": [
+      "Limit  (cost=0.42..3.13 rows=26 width=156) (actual time=0.114..0.134 rows=26 loops=1)",
+      "  Buffers: shared hit=6 read=1",
+      "  ->  Index Scan using idx_cases_owner_activity on cases  (cost=0.42..10418.60 rows=100000 width=156) (actual time=0.102..0.116 rows=26 loops=1)",
+      "        Index Cond: (owner_user_id = '1'::smallint)",
+      "        Buffers: shared hit=6 read=1",
+      "Planning:",
+      "  Buffers: shared hit=296 read=2",
+      "Planning Time: 8.809 ms",
+      "Execution Time: 0.186 ms"
+    ],
+    "exact_ref_lookup": [
+      "Limit  (cost=0.42..8.44 rows=1 width=156) (actual time=0.053..0.054 rows=1 loops=1)",
+      "  Buffers: shared hit=4",
+      "  ->  Index Scan using idx_cases_owner_crime_prefix on cases  (cost=0.42..8.44 rows=1 width=156) (actual time=0.053..0.053 rows=1 loops=1)",
+      "        Index Cond: ((owner_user_id = '1'::smallint) AND (crime_number = 'TN-CYB-2026-064321'::text))",
+      "        Buffers: shared hit=4",
+      "Planning:",
+      "  Buffers: shared hit=3",
+      "Planning Time: 0.155 ms",
+      "Execution Time: 0.067 ms"
+    ],
+    "prefix_ack_lookup": [
+      "Limit  (cost=8.61..8.63 rows=10 width=156) (actual time=0.180..0.183 rows=26 loops=1)",
+      "  Buffers: shared hit=12",
+      "  ->  Sort  (cost=8.61..8.63 rows=10 width=156) (actual time=0.180..0.181 rows=26 loops=1)",
+      "        Sort Key: last_activity_at DESC, id DESC",
+      "        Sort Method: top-N heapsort  Memory: 31kB",
+      "        Buffers: shared hit=12",
+      "        ->  Index Scan using idx_cases_owner_ncrp_prefix on cases  (cost=0.42..8.44 rows=10 width=156) (actual time=0.044..0.115 rows=100 loops=1)",
+      "              Index Cond: ((owner_user_id = '1'::smallint) AND (ncrp_ack_masked ~>=~ 'NCRP-2026-****-0643'::text) AND (ncrp_ack_masked ~<~ 'NCRP-2026-****-0644'::text))",
+      "              Filter: (ncrp_ack_masked ~~ 'NCRP-2026-****-0643%'::text)",
+      "              Buffers: shared hit=6",
+      "Planning:",
+      "  Buffers: shared hit=38",
+      "Planning Time: 0.377 ms",
+      "Execution Time: 0.204 ms"
+    ],
+    "filtered_cursor_page": [
+      "Limit  (cost=0.42..54.72 rows=26 width=156) (actual time=0.048..0.159 rows=26 loops=1)",
+      "  Buffers: shared hit=20",
+      "  ->  Index Scan using idx_cases_owner_station_activity on cases  (cost=0.42..6247.40 rows=2991 width=156) (actual time=0.047..0.156 rows=26 loops=1)",
+      "        Index Cond: ((owner_user_id = '1'::smallint) AND (station = 'Cybercrime Unit \u2014 Chennai'::text) AND (ROW(last_activity_at, id) < ROW('2026-10-01 00:00:00+00'::timestamp with time zone, 40000)))",
+      "        Filter: (has_pending_verification AND (status = 'ACTIVE'::text))",
+      "        Rows Removed by Filter: 76",
+      "        Buffers: shared hit=20",
+      "Planning Time: 0.140 ms",
+      "Execution Time: 0.186 ms"
+    ],
+    "open_single_case": [
+      "Index Scan using cases_pkey on cases  (cost=0.29..8.31 rows=1 width=197) (actual time=0.026..0.027 rows=1 loops=1)",
+      "  Index Cond: (id = 64321)",
+      "  Filter: (owner_user_id = '1'::smallint)",
+      "  Buffers: shared hit=3",
+      "Planning:",
+      "  Buffers: shared hit=12",
+      "Planning Time: 0.172 ms",
+      "Execution Time: 0.037 ms"
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+Bank Name,Account Number,Account Holder,Txn DateTime,Timezone,Timestamp Type,Narration,Debit,Credit,Balance,Mode,Counterparty,UPI Reference
+PayApp Receipt (Synthetic),30200998877665,Meera N (Synthetic),2026-12-14 14:16:42 IST,IST (+05:30),INITIATION_TIME,UPI APP INITIATION REF UPI774411229903 COURIER-PARCEL-HOLD,18750.00,0.00,41250.00,UPI,QuickParcelDesk77,UPI774411229903

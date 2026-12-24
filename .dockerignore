@@ -1,0 +1,12 @@
+node_modules
+frontend/node_modules
+frontend/dist
+local_data
+offline_bundle
+.git
+.pytest_cache
+__pycache__
+**/__pycache__
+*.pyc
+.env
+docs/qa_screenshots
