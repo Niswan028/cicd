@@ -16,9 +16,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     CASELENS_API_HOST=0.0.0.0 \
     CASELENS_API_PORT=8765
 
-RUN apt-get update && apt-get install -y --no-install-recommends gcc libpq-dev && rm -rf /var/lib/apt/lists/*
+# The hosted dependencies provide Linux wheels, including psycopg-binary.
+# Avoid installing a compiler or PostgreSQL development headers in production.
 COPY requirements.hosted.txt /app/requirements.hosted.txt
-RUN pip install --no-cache-dir -r /app/requirements.hosted.txt
+RUN pip install --no-cache-dir --only-binary=:all: -r /app/requirements.hosted.txt
 
 COPY backend/ /app/backend/
 COPY demo_data/ /app/demo_data/
