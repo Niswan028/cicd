@@ -668,9 +668,6 @@ export const ReviewSequenceView: React.FC<Props> = ({
                   Assuming IST
                 </span>
               )}
-              <span className="text-[10px] font-semibold text-slate-500 bg-[#F8F6F2] border border-[#E2DDD4] px-2 py-0.5 rounded">
-                Prototype · Synthetic data · No official portal connection
-              </span>
             </div>
 
             <div className="flex items-center gap-1.5 relative shrink-0">
@@ -711,7 +708,7 @@ export const ReviewSequenceView: React.FC<Props> = ({
                     onClick={() => handleImportPreset('CONFLICT')}
                     className="w-full text-left px-3 py-2 rounded-lg border border-amber-400 bg-amber-50 hover:bg-amber-100 text-amber-950"
                   >
-                    <div className="font-semibold">Sample conflict fixture (Order disputed)</div>
+                    <div className="font-semibold">Sample response · Conflicting timestamp</div>
                     <div className="text-[10.5px] text-amber-800">Same transaction event with conflicting timestamp</div>
                   </button>
                   <button
@@ -725,14 +722,14 @@ export const ReviewSequenceView: React.FC<Props> = ({
                     onClick={() => handleImportPreset('AGREE')}
                     className="w-full text-left px-3 py-2 rounded-lg border border-[#E2DDD4] bg-[#F8F6F2] hover:bg-[#F1EDE6] text-slate-800"
                   >
-                    <div className="font-semibold">Sample matching fixture (Agrees)</div>
+                    <div className="font-semibold">Sample response · Matching timestamp</div>
                     <div className="text-[10.5px] text-slate-600">Matches Bank Export A timestamp</div>
                   </button>
                   <div className="pt-1 border-t border-[#EFECE6]">
                     <input ref={uploadRef} type="file" accept=".csv,.xlsx,.xls" onChange={handleUpload} className="hidden" id="upload-bank-resp" />
                     <label htmlFor="upload-bank-resp" className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-dashed border-slate-400 hover:bg-[#F8F6F2] cursor-pointer font-semibold text-slate-700">
                       <Upload className="w-3.5 h-3.5" />
-                      Upload judge-edited CSV
+                      {isSynthetic ? 'Upload a sample bank export' : 'Upload bank export'}
                     </label>
                   </div>
                 </div>
@@ -747,7 +744,7 @@ export const ReviewSequenceView: React.FC<Props> = ({
             <span>Reported: <strong className="text-slate-900 tabular-nums">{c.reported_at_display || 'Not recorded'}</strong></span>
             <span>Unit: <strong className="text-slate-900">{c.station}</strong></span>
             <span>CSR: <strong className={csrText === 'Not recorded' ? 'text-slate-400 italic font-normal' : 'text-slate-900'}>{csrText}</strong></span>
-            <span>FIR / Crime No.: <strong className="font-mono text-slate-900">{c.crime_number}</strong></span>
+            <span>{isSynthetic ? 'Case reference:' : 'FIR / Crime No.:'} <strong className="font-mono text-slate-900">{isSynthetic ? (c.display_ref || c.crime_number) : c.crime_number}</strong></span>
           </div>
 
           {/* Complainant Tamil-First Account + Record Pills */}

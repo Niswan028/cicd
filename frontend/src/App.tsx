@@ -235,7 +235,7 @@ export function App() {
               </div>
               <div>
                 <h1 className="text-lg font-bold text-slate-900 leading-tight">{t.appName}</h1>
-                <p className="text-[11px] text-slate-500">{isHosted ? 'Synthetic data only · Isolated browser session' : t.subtitle}</p>
+                <p className="text-[11px] text-slate-500">{isHosted ? (lang === 'ta' ? 'இணையக் குற்ற விசாரணைப் பணியிடம்' : 'Cybercrime case review workspace') : t.subtitle}</p>
               </div>
             </div>
             <button
@@ -248,9 +248,14 @@ export function App() {
           </div>
 
           {isHosted ? (
-            <div className="space-y-3">
-              <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950 leading-relaxed">
-                <strong>Synthetic data only.</strong> Every visitor receives a private, temporary workspace containing two fictional cases (₹48,000 bank-support &amp; ₹18,750 courier practice). No real complaints, shared passwords, or admin access.
+            <div className="space-y-4">
+              <div className="rounded-lg bg-[#F1F6F5] px-4 py-4 text-slate-900">
+                <h2 className="text-base font-semibold">{lang === 'ta' ? 'வழக்குப் பதிவுகளை ஆய்வு செய்யுங்கள்' : 'Review a case file'}</h2>
+                <p className="mt-1 text-sm leading-relaxed text-slate-600">
+                  {lang === 'ta'
+                    ? 'புகாரைப் படித்து, ஆதாரப் பதிவுகளை ஒப்பிட்டு, ஒப்படைப்புக் குறிப்பைத் தயாரியுங்கள்.'
+                    : 'Read the complaint, compare the source records, and prepare a cited handover note.'}
+                </p>
               </div>
               {authErr && (
                 <div className="p-2.5 rounded border border-red-200 bg-red-50 text-xs text-red-800">{authErr}</div>
@@ -260,8 +265,13 @@ export function App() {
                 onClick={handleStartHostedSession}
                 className="w-full py-2.5 rounded-md bg-[#2A7B7C] hover:bg-[#1F5E5F] text-white text-sm font-semibold"
               >
-                Start Synthetic Demo Session
+                {lang === 'ta' ? 'பணியிடத்தைத் திறக்கவும்' : 'Open case workspace'}
               </button>
+              <p className="text-xs leading-relaxed text-slate-600">
+                {lang === 'ta'
+                  ? 'மாதிரி வழக்குகள் மட்டும். உண்மையான வழக்குப் பதிவுகளைப் பதிவேற்ற வேண்டாம்.'
+                  : 'Sample cases only. Please do not upload real case records.'}
+              </p>
             </div>
           ) : (
             <>
@@ -319,9 +329,9 @@ export function App() {
           <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
             <span className="inline-flex items-center gap-1">
               <Database className="w-3.5 h-3.5 text-emerald-700" />
-              {isHosted ? 'Hosted Demo · Groq (server-side)' : t.offlineLocal}
+              {isHosted ? (lang === 'ta' ? 'தற்காலிகப் பணியிடம்' : 'Temporary workspace') : t.offlineLocal}
             </span>
-            <span className="font-mono">{health?.active_model || 'local-model'}</span>
+            {!isHosted && <span className="font-mono">{health?.active_model || 'local-model'}</span>}
           </div>
         </div>
       </div>
@@ -351,7 +361,7 @@ export function App() {
                 </span>
                 {caseDetail.case.is_synthetic && (
                   <span className="hidden lg:inline-block px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300 text-[10px] font-semibold text-slate-600 shrink-0">
-                    {t.syntheticBadge}
+                    {isHosted ? (lang === 'ta' ? 'மாதிரி வழக்கு' : 'Sample case') : t.syntheticBadge}
                   </span>
                 )}
               </div>
