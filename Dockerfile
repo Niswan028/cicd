@@ -1,6 +1,7 @@
 # Multi-stage Dockerfile for CaseLens Hosted Synthetic Demo
 # Serves FastAPI + built React UI under one HTTPS origin behind Railway proxy.
-FROM node:20-slim AS ui-build
+# Match the Node/npm major versions used to generate the frontend lockfile.
+FROM node:24-slim AS ui-build
 WORKDIR /app/frontend
 COPY frontend/package*.json ./
 RUN npm ci
