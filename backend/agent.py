@@ -297,6 +297,15 @@ def _propose_tool_with_groq(query: str, prior_steps: list[dict[str, Any]]) -> tu
         f"- Ran {s['tool']}({s['args_validated']}) -> {s['result_preview'][:120]}" for s in prior_steps
     ) or "None yet."
     user_prompt = f"Officer question: {query[:500]}\nPrior tool results:\n{prior_txt}\nChoose the next single tool (or FINAL)."
+    request_options = {"max_completion_tokens": 140}
+    if app_config.GROQ_MODEL.startswith("openai/gpt-oss-"):
+        # In JSON mode, GPT-OSS requires a non-raw reasoning format.
+        # The completion budget includes reasoning tokens as well as the JSON.
+        request_options = {
+            "reasoning_format": "hidden",
+            "reasoning_effort": "low",
+            "max_completion_tokens": 512,
+        }
     try:
         r = httpx.post(
             app_config.GROQ_API_URL,
@@ -312,7 +321,7 @@ def _propose_tool_with_groq(query: str, prior_steps: list[dict[str, Any]]) -> tu
                 ],
                 "response_format": {"type": "json_object"},
                 "temperature": 0.0,
-                "max_tokens": 140,
+                **request_options,
             },
             timeout=15.0,
         )

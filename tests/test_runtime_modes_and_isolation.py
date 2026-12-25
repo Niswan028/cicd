@@ -30,7 +30,7 @@ def test_offline_mode_hard_blocks_groq_even_with_key_set(monkeypatch: pytest.Mon
 def test_hosted_groq_success_and_error_fallbacks(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(app_config, "RUNTIME_MODE", "hosted")
     monkeypatch.setattr(app_config, "GROQ_API_KEY", "gsk_FAKE_TEST_SECRET_VALUE")
-    monkeypatch.setattr(app_config, "GROQ_MODEL", "llama-3.1-8b-instant")
+    monkeypatch.setattr(app_config, "GROQ_MODEL", "openai/gpt-oss-20b")
 
     # 1. Valid Groq allowlisted JSON response
     class _OkResp:
@@ -38,7 +38,16 @@ def test_hosted_groq_success_and_error_fallbacks(monkeypatch: pytest.MonkeyPatch
         def json(self):
             return {"choices": [{"message": {"content": '{"action":"get_findings_and_conflicts","args":{},"why":"timing check"}'}}]}
 
-    monkeypatch.setattr(agent.httpx, "post", lambda *a, **kw: _OkResp())
+    def _success(*args, **kwargs):
+        payload = kwargs["json"]
+        assert payload["model"] == "openai/gpt-oss-20b"
+        assert payload["response_format"] == {"type": "json_object"}
+        assert payload["reasoning_format"] == "hidden"
+        assert payload["reasoning_effort"] == "low"
+        assert payload["max_completion_tokens"] == 512
+        return _OkResp()
+
+    monkeypatch.setattr(agent.httpx, "post", _success)
     prop, err = agent._propose_tool_with_groq("Was payment after call?", [])
     assert err is None and prop is not None and prop.action == "get_findings_and_conflicts"
 
