@@ -15,7 +15,7 @@ PyMuPDF==1.26.4
 pypdf==5.6.1
 python-docx==1.2.0
 python-multipart>=0.0.9
-reportlab==4.0.0
+reportlab==4.4.10
 SQLAlchemy==2.0.36
 uvicorn==0.52.4
 xlrd==2.0.2
